@@ -1,0 +1,83 @@
+{
+  "realm": "ebank",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "CLIENT"
+      },
+      {
+        "name": "CONSEILLER"
+      },
+      {
+        "name": "BOT"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "angular-demo",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "bot-demo",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "client-demo",
+      "enabled": true,
+      "email": "client-demo@example.invalid",
+      "firstName": "Demo",
+      "lastName": "CLIENT",
+      "emailVerified": true,
+      "realmRoles": [
+        "CLIENT"
+      ]
+    },
+    {
+      "username": "client2-demo",
+      "enabled": true,
+      "email": "client2-demo@example.invalid",
+      "firstName": "Demo",
+      "lastName": "CLIENT",
+      "emailVerified": true,
+      "realmRoles": [
+        "CLIENT"
+      ]
+    },
+    {
+      "username": "conseiller-demo",
+      "enabled": true,
+      "email": "conseiller-demo@example.invalid",
+      "firstName": "Demo",
+      "lastName": "CONSEILLER",
+      "emailVerified": true,
+      "realmRoles": [
+        "CONSEILLER"
+      ]
+    },
+    {
+      "username": "service-account-bot-demo",
+      "enabled": true,
+      "serviceAccountClientId": "bot-demo",
+      "realmRoles": [
+        "BOT"
+      ]
+    }
+  ]
+}
